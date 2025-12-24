@@ -1,30 +1,33 @@
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import StatsCard from "../components/StatsCard";
-import UsersTable from "../components/UsersTable";
+import AdminDashboardUI from "../components/AdminDashboardUI";
 
-export default function AdminDashboard() {
+export default function AdminDashboardPage() {
+  const users = [
+    { name: "John Doe", email: "john@gmail.com", role: "admin" },
+    { name: "Jane Smith", email: "jane@gmail.com", role: "user" },
+  ];
+
+  const products = [
+    { name: "Laptop", price: 900, category: "Electronics" },
+    { name: "Shoes", price: 120, category: "Fashion" },
+  ];
+
+  const orders = [
+    { id: "ORD001", customer: "John Doe", status: "Pending" },
+    { id: "ORD002", customer: "Jane Smith", status: "Completed" },
+  ];
+
   return (
-    <div className="flex bg-gray-100 min-h-screen">
-      <Sidebar />
-
-      <div className="flex-1">
-        <Topbar />
-
-        <main className="p-6 space-y-6"> 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <StatsCard title="Users" value="1,240" />
-            <StatsCard title="Orders" value="320" />
-            <StatsCard title="Revenue" value="$12,400" />
-            <StatsCard title="Products" value="85" />
-          </div>
- 
-          <div>
-            <h2 className="text-lg font-semibold mb-4">Users</h2>
-            <UsersTable />
-          </div>
-        </main>
-      </div>
-    </div>
+    <AdminDashboardUI
+      activeTab="users"
+      users={users}
+      products={products}
+      orders={orders}
+      searchValue=""
+      onSearch={() => {}}
+      onTabChange={() => {}}
+      onAdd={() => {}}
+      onEdit={() => {}}
+      onDelete={() => {}}
+    />
   );
 }
